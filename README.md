@@ -6,4 +6,5 @@
 - Lọc theo bài, độ khó, nguồn câu hỏi.
 - Mobile: vuốt trái/phải để sang câu tiếp sau khi trả lời; flashcard vuốt phải = đã thuộc, trái = chưa thuộc.
 - PWA: cài ra màn hình chính, dùng offline. Tiến độ lưu trong trình duyệt của từng người.
-- Khi cập nhật: sửa `index.html` và đổi `VERSION` trong `sw.js`.
+- Dữ liệu: `data/q<bài>.js` (câu hỏi), `data/n<bài>.js` (tóm tắt). Giữ nguyên `id` khi sửa câu để không mất tiến độ người học.
+- Khi cập nhật: chạy `node tools/check.js`, rồi đổi `VERSION` trong `sw.js`.

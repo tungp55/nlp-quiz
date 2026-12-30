@@ -1,0 +1,40 @@
+NOTE("4",String.raw`
+<h3>1. RNN</h3>
+<ul><li>Trạng thái ẩn truyền qua các bước → phù hợp dữ liệu chuỗi:</li></ul>
+$$\mathbf h_t=\tanh(W_{hh}\mathbf h_{t-1}+W_{xh}\mathbf x_t+\mathbf b)$$
+<ul><li>Vấn đề: <b>phụ thuộc xa</b>, "quên thông tin cũ" do <b>vanishing gradient</b>:</li></ul>
+$$\frac{\partial \mathbf h_t}{\partial \mathbf x_0}=\frac{\partial \mathbf h_t}{\partial \mathbf h_{t-1}}\cdot\frac{\partial \mathbf h_{t-1}}{\partial \mathbf h_{t-2}}\cdots\frac{\partial \mathbf h_0}{\partial \mathbf x_0}$$
+<ul><li>Tích nhiều thừa số &lt; 1 → tiến về 0. Giải pháp: đổi hàm kích hoạt (giảm nhưng không hết, ảnh hưởng hiệu năng) hoặc <b>LSTM</b>.</li>
+<li><span class="ext">Mở rộng</span> Exploding gradient → gradient clipping; huấn luyện bằng BPTT.</li></ul>
+<h3>2. LSTM</h3>
+<ul><li>Ý tưởng: <b>đường truyền trực tiếp</b> (cell state $C_t$) từ quá khứ đến hiện tại. 3 cổng: <b>quên</b> $f$, <b>vào</b> $i$, <b>ra</b> $o$ – nơ-ron $\sigma$ (giá trị $[0,1]$), nhân từng phần tử ⊙ để lọc thông tin.</li></ul>
+$$\begin{aligned}
+f_t&=\sigma(W_f[\mathbf h_{t-1},\mathbf x_t]+b_f)\\
+i_t&=\sigma(W_i[\mathbf h_{t-1},\mathbf x_t]+b_i)\\
+\tilde C_t&=\tanh(W_C[\mathbf h_{t-1},\mathbf x_t]+b_C)\\
+C_t&=f_t\odot C_{t-1}+i_t\odot\tilde C_t\\
+o_t&=\sigma(W_o[\mathbf h_{t-1},\mathbf x_t]+b_o)\\
+\mathbf h_t&=o_t\odot\tanh(C_t)
+\end{aligned}$$
+<ul><li>$i_t$ quyết định thành phần nào được cập nhật; $\tilde C_t$ cung cấp nội dung mới; $o_t$ quyết định phần nào của cell state sinh đầu ra.</li>
+<li><span class="ext">Mở rộng</span> GRU: 2 cổng (update $z$, reset $r$), không có cell state riêng: $\mathbf h_t=(1-z_t)\odot\mathbf h_{t-1}+z_t\odot\tilde{\mathbf h}_t$. Số tham số LSTM: $4\,(h(h+d)+h)$.</li></ul>
+<h3>3. Mô hình ngôn ngữ</h3>
+$$P(W)=\prod_{i=1}^{n}P(w_i\mid w_1,\dots,w_{i-1})$$
+<ul><li>Ứng dụng: dịch máy (P(high winds tonight) &gt; P(large winds tonight)), sửa lỗi (minutes vs minuets), nhận dạng giọng nói (I saw a van vs eyes awe of an), tóm tắt, hỏi đáp.</li>
+<li>RNN/LSTM: tại mỗi bước, softmax dự đoán từ tiếp theo.</li>
+<li><span class="ext">Mở rộng</span> Perplexity $PP(W)=P(w_1\dots w_N)^{-1/N}$ – càng thấp càng tốt.</li></ul>
+<h3>4. LSTM cho dịch máy (seq2seq)</h3>
+<ul><li>Ước lượng $P(e\mid f)$: <b>encoder</b> RNN nén câu nguồn thành vector, <b>decoder</b> RNN là mô hình ngôn ngữ sinh câu đích có điều kiện.</li>
+<li>Giải mã tham lam không quay lại được → <b>beam search</b> giữ $k$ bản dịch tốt nhất (k ≈ 5–10). Chi tiết ở Bài 5.</li></ul>
+<h3>5. LSTM cho phân loại</h3>
+<ul><li>LSTM một chiều: dùng đầu ra <b>từ cuối</b> $\mathbf h_n$ làm đặc trưng.</li>
+<li>Bi-LSTM: kết hợp (Sum) đầu ra mọi từ → bộ phân lớp tuyến tính.</li></ul>
+<h3>6. Gán nhãn chuỗi</h3>
+<ul><li>POS tagging ("John saw the saw…": saw/VBD vs saw/NN), trích chọn thông tin, <b>NER</b>, Semantic Role Labeling, gán nhãn chuỗi gen.</li>
+<li>Bi-LSTM: vector mỗi token = <b>nối</b> trạng thái xuôi và ngược → phân lớp từng token. <span class="ext">Mở rộng</span> thêm CRF + Viterbi (Bi-LSTM-CRF).</li></ul>
+<h3>7. NER</h3>
+<ul><li>Mục tiêu: xác định tên và phân nhóm: <b>người, địa điểm, tổ chức</b>; mở rộng: ngày, email, độ đo, tên thuốc, gen…</li>
+<li>Ứng dụng: dịch máy, hỏi đáp, truy vấn thông tin, tổng hợp giọng nói.</li>
+<li>Khó khăn: nhiều dạng (John Smith, Mr Smith, John), nhập nhằng loại (May: người/tháng; Washington: người/địa điểm), nhập nhằng với từ thường, định dạng.</li>
+<li>Học máy: thu thập dữ liệu, gán nhãn mỗi từ là lớp thực thể hoặc <b>O</b>, trích đặc trưng, huấn luyện. Lược đồ BIO: <i>John/B-PER Smith/I-PER lives/O in/O New/B-LOC York/I-LOC</i>.</li></ul>
+`);
