@@ -1,7 +1,7 @@
 // Đổi VERSION mỗi khi cập nhật câu hỏi để điện thoại tải bản mới.
-const VERSION = 'nlp-quiz-v4';
+const VERSION = 'nlp-quiz-v5';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './katex.min.js', './auto-render.min.js',
-  ...['1','2','3','4','5','6.1','6.2'].flatMap(l => [`./data/q${l}.js`, `./data/n${l}.js`])];
+  ...['1','2','3','4','5','6.1','6.2','7.1'].flatMap(l => [`./data/q${l}.js`, `./data/n${l}.js`])];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });

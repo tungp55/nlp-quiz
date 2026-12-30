@@ -1,6 +1,6 @@
-# NLP Ôn tập – Quiz & Flashcard (Bài 1–6)
+# NLP Ôn tập – Quiz & Flashcard
 
-436 câu trắc nghiệm (262 theo slide + 174 bổ sung kiến thức) và phần tóm tắt kiến thức từng bài cho môn Xử lý ngôn ngữ tự nhiên.
+Câu hỏi trắc nghiệm (theo slide và bổ sung kiến thức) và phần tóm tắt kiến thức từng bài cho môn Xử lý ngôn ngữ tự nhiên.
 
 - Chế độ: Quiz, Flashcard, Ôn câu sai, Bảng ôn, Tóm tắt (có công thức, render bằng KaTeX/MathML).
 - Lọc theo bài, độ khó, nguồn câu hỏi.

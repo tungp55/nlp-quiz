@@ -106,8 +106,8 @@ header p{margin:0;color:var(--muted);font-size:14px}
 <body>
 <div class="wrap">
 <header>
-  <h1>NLP – Ôn tập Bài 1 → 6</h1>
-  <p>Ngân hàng <b id="total"></b> câu trắc nghiệm (dễ & khó): <b id="nS"></b> câu bám sát slide và <b id="nX"></b> câu bổ sung kiến thức mở rộng (mô hình, kỹ thuật, độ đo liên quan ngoài slide). Bài 1 soạn theo đề cương vì dự án chưa có slide bài này.</p>
+  <h1>NLP – Ôn tập trắc nghiệm</h1>
+  <p>Ngân hàng <b id="total"></b> câu trắc nghiệm (dễ & khó): <b id="nS"></b> câu bám sát slide và <b id="nX"></b> câu bổ sung kiến thức mở rộng (mô hình, kỹ thuật, độ đo liên quan ngoài slide).</p>
 </header>
 
 <details class="panel" id="filt" open>
@@ -156,8 +156,10 @@ header p{margin:0;color:var(--muted);font-size:14px}
 <script src="data/n6.1.js"></script>
 <script src="data/q6.2.js"></script>
 <script src="data/n6.2.js"></script>
+<script src="data/q7.1.js"></script>
+<script src="data/n7.1.js"></script>
 <script>
-const LESSONS=[["1","Bài 1 · NLP & ứng dụng"],["2","Bài 2 · Đặc trưng & NB"],["3","Bài 3 · Word embeddings"],["4","Bài 4 · RNN/LSTM"],["5","Bài 5 · Seq2Seq & Attention"],["6.1","Bài 6.1 · Transformer"],["6.2","Bài 6.2 · BERT"]];
+const LESSONS=[["1","Bài 1 · NLP & ứng dụng"],["2","Bài 2 · Đặc trưng & NB"],["3","Bài 3 · Word embeddings"],["4","Bài 4 · RNN/LSTM"],["5","Bài 5 · Seq2Seq & Attention"],["6.1","Bài 6.1 · Transformer"],["6.2","Bài 6.2 · BERT"],["7.1","Bài 7.1 · LLM & Prompting"]];
 const LNAME=Object.fromEntries(LESSONS);
 const DB=[...BANK.filter(q=>q.src==='S'),...BANK.filter(q=>q.src==='X')];
 const IDS=new Set(DB.map(q=>q.id));
