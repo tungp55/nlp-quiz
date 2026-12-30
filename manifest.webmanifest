@@ -1,11 +1,11 @@
 {
-  "name": "NLP Ôn tập – Quiz & Flashcard",
-  "short_name": "NLP Quiz",
+  "name": "Ôn tập NLP: quiz và flashcard",
+  "short_name": "Ôn tập NLP",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f6f5f1",
-  "theme_color": "#2f5d50",
+  "background_color": "#f1f0f8",
+  "theme_color": "#f1f0f8",
   "lang": "vi",
   "icons": [
     {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},

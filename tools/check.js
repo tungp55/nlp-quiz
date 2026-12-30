@@ -19,6 +19,13 @@ for(const l of all){
     const k=q.q.trim().toLowerCase();if(texts.has(k))err(l,'trùng câu hỏi: '+t);texts.set(k,l);
     if(q.w.every(x=>x.length<q.a.length))longest++;
   }
+  for(const q of qs)for(const t of [q.q,q.a,q.e,...q.w]){
+    if((t.match(/```/g)||[]).length%2)err(l,'khối code chưa đóng: '+t);
+    const c=t.replace(/```[\s\S]*?```/g,'');if((c.match(/`/g)||[]).length%2)err(l,'dấu ` lẻ: '+t);
+    const s=c.replace(/`[^`]*`/g,'');
+    if((s.match(/\$/g)||[]).length%2)err(l,'số dấu $ lẻ: '+s);
+    for(const m of s.matchAll(/\$\$([^$]+)\$\$|\$([^$]+)\$/g))try{katex.renderToString(m[1]||m[2],{strict:false})}catch(e){err(l,'công thức: '+(m[1]||m[2])+' → '+e.message)}
+  }
   let f=0;if(note)for(const m of note.matchAll(/\$\$([\s\S]+?)\$\$|\$([^$]+?)\$/g)){f++;const s=(m[1]||m[2]).replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&');try{katex.renderToString(s,{output:'mathml',strict:false})}catch(e){err(l,'công thức: '+s+' → '+e.message)}}
   if(!only.length||only.includes(l))console.log(`Bài ${l}: ${qs.length} câu (S ${qs.filter(q=>q.src==='S').length}, X ${qs.filter(q=>q.src==='X').length}; dễ ${qs.filter(q=>q.lv==='E').length}, khó ${qs.filter(q=>q.lv==='H').length}), đáp án dài nhất ${longest}, ${f} công thức`);
 }
