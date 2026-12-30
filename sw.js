@@ -1,5 +1,5 @@
 // Đổi VERSION mỗi khi cập nhật câu hỏi để điện thoại tải bản mới.
-const VERSION = 'nlp-quiz-v9';
+const VERSION = 'nlp-quiz-v10';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './katex.min.js', './auto-render.min.js',
   ...['1','2','3','4','5','6.1','6.2','7.1','7.2','7.3','8'].flatMap(l => [`./data/q${l}.js`, `./data/n${l}.js`])];
 self.addEventListener('install', e => {
