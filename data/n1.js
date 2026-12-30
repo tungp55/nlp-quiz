@@ -22,12 +22,21 @@ NOTE("1",String.raw`
 <li>Tiếng Việt: khoảng trắng tách <b>âm tiết</b>, không tách từ ("học sinh") → cần bộ tách từ (VnCoreNLP, underthesea, pyvi).</li>
 <li><b>Thư viện:</b> NLTK (đề cương 1.4.1), spaCy, Gensim, Hugging Face Transformers, scikit-learn.</li>
 </ul>
-<h3>4. Đánh giá phân lớp</h3>
+<h3>4. Thực hành: regex và spaCy</h3>
+<table><tr><th>Mẫu</th><th>Ý nghĩa</th></tr>
+<tr><td><code>\d{9}</code></td><td>Đúng 9 chữ số liên tiếp</td></tr>
+<tr><td><code>(?:\+84|0)</code></td><td>+84 hoặc 0, nhóm không bắt giữ (findall trả về cả chuỗi khớp)</td></tr>
+<tr><td><code>(?&lt;!\d)</code>, <code>(?!\d)</code></td><td>Ngay trước / ngay sau không phải chữ số; chỉ kiểm tra, không tiêu thụ ký tự</td></tr>
+<tr><td><code>\.[A-Za-z]{2,}</code></td><td>Đuôi tên miền, nên "abc@demo" không phải email hợp lệ</td></tr></table>
+<ul><li>Thay số điện thoại, email bằng token chung (<code>&lt;PHONE&gt;</code>, <code>&lt;EMAIL&gt;</code>): giảm từ vựng mà vẫn giữ tín hiệu. Thay theo vị trí thì đi <b>từ cuối về đầu</b> để chỉ số không bị lệch.</li>
+<li>spaCy <code>Matcher</code> khớp theo token, có sẵn thuộc tính <code>LIKE_EMAIL</code>, <code>LIKE_URL</code>.</li>
+<li>NLTK: <code>lemmatize('better')</code> → better (mặc định coi là danh từ); thêm <code>pos='a'</code> → good.</li></ul>
+<h3>5. Đánh giá phân lớp</h3>
 $$P=\frac{TP}{TP+FP},\qquad R=\frac{TP}{TP+FN}$$
 $$F_1=\frac{2PR}{P+R}$$
 <ul><li>Dữ liệu mất cân bằng → accuracy gây hiểu lầm; dùng F1, macro-F1 (trung bình đều các lớp).</li>
 <li>Chia train / dev / test; dev để chọn siêu tham số, test chỉ dùng đánh giá cuối.</li></ul>
-<h3>5. Thông tin học phần</h3>
+<h3>6. Thông tin học phần</h3>
 <ul><li>3 tín chỉ, tiên quyết: Học máy, Học sâu. 8 bài: NLP & ứng dụng; đặc trưng & NB; biểu diễn từ; RNN; seq2seq & attention; encoder-only; LLM; RAG.</li>
 <li>Điểm: $DHP = 0{,}1A_1 + 0{,}3A_2 + 0{,}6A_3$ — A2: trắc nghiệm sau Bài 7; A3: trắc nghiệm + vấn đáp bài tập lớn.</li></ul>
 `);
